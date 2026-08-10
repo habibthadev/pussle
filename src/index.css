@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-neutral-950: #0a0a0a;
+    --color-neutral-900: #171717;
+    --color-neutral-800: #262626;
+    --color-neutral-700: #404040;
+    --color-neutral-600: #525252;
+    --color-neutral-500: #737373;
+    --color-neutral-450: #8a8a8a;
+    --color-neutral-400: #a1a1a1;
+    --color-neutral-100: #f5f5f5;
+    --color-orange-500: #f97316;
+    --color-orange-600: #ea580c;
+    --color-blue-400: #54a2ff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-orange-600);
+    color: #f5f5f5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Section eyebrows — mono, system/meta text, never editorial */
+  .eyebrow {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-neutral-400);
+  }
+
+  .eyebrow-dim {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-neutral-500);
+  }
+
+  /* Buttons — one shape, themed through variables. Color-only transitions. */
+  .btn {
+    --btn-bg: var(--color-neutral-800);
+    --btn-bg-hover: var(--color-neutral-700);
+    --btn-text: var(--color-neutral-100);
+    --btn-text-hover: var(--color-neutral-100);
+    --btn-border: transparent;
+    --btn-border-hover: transparent;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.625em 1.25em;
+    border-radius: 0.375rem;
+    border: 1px solid var(--btn-border);
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  }
+
+  .btn:hover:not(:disabled) {
+    background-color: var(--btn-bg-hover);
+    color: var(--btn-text-hover);
+    border-color: var(--btn-border-hover);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    --btn-bg: var(--color-orange-600);
+    --btn-bg-hover: var(--color-orange-500);
+    --btn-text: #fff;
+  }
+
+  .btn-secondary {
+    --btn-bg: var(--color-neutral-900);
+    --btn-bg-hover: var(--color-neutral-800);
+    --btn-text: var(--color-neutral-200, #e5e5e5);
+    --btn-border: var(--color-neutral-700);
+  }
+
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-bg-hover: rgba(255, 255, 255, 0.04);
+    --btn-text: var(--color-neutral-400);
+    --btn-text-hover: var(--color-neutral-100);
+  }
+
+  .btn-sm {
+    padding: 0.45em 0.9em;
+    font-size: 0.6875rem;
+  }
+
+  .btn-md {
+    padding: 0.625em 1.25em;
+    font-size: 0.75rem;
+  }
+
+  .btn-lg {
+    padding: 0.875em 1.75em;
+    font-size: 0.8125rem;
+  }
+
+  /* Badges — fill and border together, so they survive sitting on cards */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-color: var(--color-neutral-800);
+    color: var(--color-neutral-400);
+    border: 1px solid var(--color-neutral-700);
+  }
+
+  .badge-orange {
+    background-color: rgba(249, 115, 22, 0.1);
+    color: var(--color-orange-500);
+    border-color: rgba(249, 115, 22, 0.35);
+  }
+
+  .badge-blue {
+    background-color: rgba(84, 162, 255, 0.1);
+    color: var(--color-blue-400);
+    border-color: rgba(84, 162, 255, 0.3);
+  }
+
+  /* Segmented control — radius one step down from its shell */
+  .segmented {
+    display: inline-flex;
+    width: 100%;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-neutral-900);
+    border: 1px solid var(--color-neutral-800);
+  }
+
+  .segmented-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: 0.375rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-neutral-400);
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  }
+
+  .segmented-item:hover {
+    color: var(--color-neutral-200);
+  }
+
+  .segmented-item.is-active {
+    background-color: var(--color-neutral-800);
+    color: var(--color-orange-500);
+  }
+
+  .segmented-item-sub {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    color: var(--color-neutral-500);
+  }
+
+  .segmented-item.is-active .segmented-item-sub {
+    color: var(--color-neutral-450);
+  }
+
+  /* The one rationed shadow — the board is the showcase element */
+  .shadow-showcase {
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Puzzle pieces — color-only state changes */
+
+.piece-movable {
+  cursor: pointer;
+}
+
+.piece-movable:hover {
+  filter: brightness(1.1);
+}
+
+.piece-shake {
+  animation: pieceShake 0.35s ease-in-out;
+}
+
+@keyframes pieceShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+}
